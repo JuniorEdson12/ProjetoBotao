@@ -1,0 +1,42 @@
+{
+  "name": "alertasdesktop",
+  "version": "1.0.0",
+  "description": "Painel de Alertas de EmergÃªncia",
+  "homepage": "./",
+  "main": "main.js",
+  "dependencies": {
+    "mqtt": "^5.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "concurrently": "^8.2.2",
+    "electron": "^31.0.1",
+    "electron-builder": "^24.13.3",
+    "fs-extra": "^11.2.0",
+    "nodemon": "^3.1.3",
+    "react-scripts": "^5.0.1",
+    "url": "^0.11.4",
+    "wait-on": "^7.2.0"
+  },
+  "scripts": {
+    "start": "concurrently \"npm:start-react\" \"npm:start-electron\"",
+    "start-react": "craco start",
+    "start-electron": "wait-on http://localhost:3000 && electron .",
+    "build-react": "craco build",
+    "build": "npm run build-react && electron-builder"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

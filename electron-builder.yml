@@ -1,0 +1,16 @@
+extends: null
+appId: com.seunome.alertasdesktop
+productName: Painel de Alertas
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - filter:
+    - build/
+    - main.js
+    - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
